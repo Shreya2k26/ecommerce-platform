@@ -1,1 +1,211 @@
-<!doctype html><html><head><meta charset='utf-8'><title>E-commerce Platform</title><style>body{font-family:system-ui;margin:2rem}button{padding:.5rem 1rem}</style></head><body><h1>E-commerce Platform</h1><p>Small storefront demo with cart.</p><div id='app'></div><script src='app.js'></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopKart — E-commerce Platform by Shreya Yadav</title>
+<meta name="description" content="A mobile-first e-commerce storefront demo with product catalog, search, filters and a working cart. Built by Shreya Yadav.">
+<style>
+:root{--bg:#fff8f2;--card:#fff;--text:#1d1b2e;--muted:#6b6884;--accent:#ff5a3c;--accent2:#6c3cff;--border:#f0e2d8;--radius:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(800px 420px at 90% -10%,#ffe3d3 0,transparent 60%),radial-gradient(700px 400px at -10% 15%,#e6deff 0,transparent 55%),var(--bg);color:var(--text);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--accent2);text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,248,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}
+.logo{font-weight:850;font-size:1.3rem}
+.logo span{color:var(--accent)}
+.cartbtn{position:relative;background:var(--text);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:1rem;font-weight:750;cursor:pointer;min-height:48px;font-family:inherit}
+.cartbtn b{background:var(--accent);border-radius:999px;padding:1px 9px;margin-left:6px}
+.hero{padding:52px 0 26px;text-align:center}
+.badge{display:inline-block;padding:7px 16px;border:1px solid var(--border);border-radius:999px;color:var(--accent);font-size:.9rem;font-weight:700;background:#fff}
+h1{font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.12;margin:18px 0 14px;font-weight:850}
+h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:clamp(1.05rem,3.5vw,1.25rem);max-width:640px;margin:0 auto}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0 20px}
+.toolbar input{flex:1;min-width:220px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px 18px;font-size:1rem;font-family:inherit;color:var(--text)}
+.toolbar input:focus{outline:2px solid var(--accent);border-color:transparent}
+.chips{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{border:1px solid var(--border);background:#fff;color:var(--muted);border-radius:999px;padding:11px 20px;font-size:.98rem;cursor:pointer;min-height:46px;font-family:inherit;font-weight:600}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding-bottom:10px}
+.product{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:0 12px 30px rgba(60,30,10,.07);display:flex;flex-direction:column}
+.thumb{height:150px;display:grid;place-items:center;font-size:3rem;font-weight:850;color:rgba(255,255,255,.92)}
+.pbody{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pcat{font-size:.82rem;font-weight:750;letter-spacing:.6px;text-transform:uppercase;color:var(--accent)}
+.pbody h3{font-size:1.18rem;line-height:1.3}
+.pdesc{color:var(--muted);font-size:.97rem;flex:1}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.price{font-size:1.3rem;font-weight:850}
+.price s{color:var(--muted);font-size:.95rem;font-weight:500;margin-left:6px}
+.add{background:linear-gradient(90deg,var(--accent),#ff7a3c);color:#fff;border:0;border-radius:12px;padding:13px 20px;font-size:1rem;font-weight:750;cursor:pointer;min-height:48px;font-family:inherit}
+.add:active{transform:scale(.97)}
+section{padding:30px 0}
+h2{font-size:clamp(1.5rem,5vw,2rem);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:0 12px 30px rgba(60,30,10,.07)}
+.cartitem{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.cartitem .info{flex:1;min-width:160px}
+.cartitem .info b{font-size:1.05rem}
+.cartitem .info span{display:block;color:var(--muted);font-size:.94rem}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:44px;height:44px;border-radius:12px;border:1px solid var(--border);background:#fff;font-size:1.25rem;cursor:pointer;font-family:inherit}
+.qty b{min-width:26px;text-align:center;font-size:1.1rem}
+.line{font-weight:800;font-size:1.1rem;min-width:86px;text-align:right}
+.totals{margin-top:18px;font-size:1.05rem}
+.totals div{display:flex;justify-content:space-between;padding:7px 0;color:var(--muted)}
+.totals .grand{color:var(--text);font-weight:850;font-size:1.3rem;border-top:2px dashed var(--border);margin-top:8px;padding-top:14px}
+.btn{display:block;width:100%;background:linear-gradient(90deg,var(--accent2),#8a5cff);color:#fff;border:0;border-radius:14px;padding:16px;font-size:1.08rem;font-weight:800;cursor:pointer;min-height:54px;font-family:inherit;margin-top:18px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.empty{color:var(--muted);text-align:center;padding:30px 10px;font-size:1.05rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--text);color:#fff;padding:15px 26px;border-radius:999px;font-weight:700;font-size:1rem;z-index:50;transition:transform .35s ease;max-width:92vw;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.toast.show{transform:translate(-50%,0)}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.feat h3{font-size:1.15rem;margin-bottom:6px}
+.feat p{color:var(--muted)}
+footer{border-top:1px solid var(--border);padding:34px 0 44px;color:var(--muted);text-align:center;margin-top:20px}
+footer .links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+@media(max-width:560px){.hero{padding:38px 0 20px}.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}.thumb{height:110px;font-size:2.3rem}.pbody{padding:14px}.card{padding:20px 16px}.prow{flex-direction:column;align-items:stretch}.add{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo">Shop<span>Kart</span></div>
+  <button class="cartbtn" id="cartJump">Cart <b id="cartCount">0</b></button>
+</div></header>
+<div class="wrap">
+  <div class="hero">
+    <span class="badge">E-commerce Platform Demo</span>
+    <h1>Everything you need,<br><span class="grad">delivered fast.</span></h1>
+    <p>Browse the catalog, filter by category, and build your cart — fully working, right in your browser.</p>
+  </div>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search products… e.g. notebook, headphones">
+    <div class="chips" id="catChips"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="noResults" hidden>No products match your search.</div>
+
+  <section id="cartSec">
+    <h2>Your Cart</h2>
+    <p class="sub">Cart is saved in your browser — refresh the page and it stays.</p>
+    <div class="card">
+      <div id="cartItems"></div>
+      <div class="empty" id="cartEmpty">Your cart is empty — add something you like above.</div>
+      <div class="totals" id="totals" hidden>
+        <div><span>Subtotal</span><span id="tSub">₹0</span></div>
+        <div><span>Delivery</span><span id="tDel">₹0</span></div>
+        <div><span>You save</span><span id="tSave" style="color:#0a9d6c;font-weight:700">₹0</span></div>
+        <div class="grand"><span>Total</span><span id="tGrand">₹0</span></div>
+      </div>
+      <button class="btn" id="checkoutBtn" disabled>Checkout</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Built With</h2>
+    <p class="sub">Front-end demo today — MERN stack (MongoDB, Express, React, Node) planned next.</p>
+    <div class="feats">
+      <div class="card feat"><h3>Live Search &amp; Filters</h3><p>Instant filtering by name and category, no page reloads.</p></div>
+      <div class="card feat"><h3>Working Cart</h3><p>Quantity controls, savings, free delivery over ₹499, localStorage persistence.</p></div>
+      <div class="card feat"><h3>Mobile-First Design</h3><p>Large tap targets and a fluid grid that fits every phone screen.</p></div>
+    </div>
+  </section>
+</div>
+<footer><div class="wrap">
+  Built by <strong style="color:var(--text)">Shreya Yadav</strong> — B.Tech CSE, Graphic Era University, Dehradun (Class of 2030)
+  <div class="links">
+    <a href="https://github.com/Shreya2k26/ecommerce-platform">GitHub Repo</a>
+    <a href="https://shreya2k26.github.io/developer-portfolio/">Portfolio</a>
+    <a href="https://www.linkedin.com/in/shreya-yadav-1b396a410/">LinkedIn</a>
+  </div>
+</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+var PRODUCTS=[
+ {id:1,name:"A5 Spiral Notebook",cat:"Stationery",price:199,mrp:299,desc:"200 pages, dotted grid — perfect for class notes.",g:"linear-gradient(135deg,#ff8a5c,#ff5a3c)",icon:"N"},
+ {id:2,name:"Gel Pen Pack (10)",cat:"Stationery",price:149,mrp:249,desc:"Smooth 0.5mm blue gel pens for exams & notes.",g:"linear-gradient(135deg,#5c8aff,#6c3cff)",icon:"P"},
+ {id:3,name:"Wireless Headphones",cat:"Electronics",price:1499,mrp:2999,desc:"40h battery, deep bass, built-in mic for classes.",g:"linear-gradient(135deg,#232946,#6c3cff)",icon:"H"},
+ {id:4,name:"USB-C Fast Charger 25W",cat:"Electronics",price:499,mrp:999,desc:"Charges most phones to 50% in about 30 minutes.",g:"linear-gradient(135deg,#00b894,#00d4a6)",icon:"C"},
+ {id:5,name:"Mechanical Keyboard",cat:"Electronics",price:2199,mrp:3499,desc:"Hot-swappable switches, RGB backlight, metal body.",g:"linear-gradient(135deg,#3c3cff,#00b8d4)",icon:"K"},
+ {id:6,name:"College Backpack 25L",cat:"Lifestyle",price:899,mrp:1599,desc:"Padded 15.6-inch laptop sleeve, water resistant.",g:"linear-gradient(135deg,#f59e0b,#ff5a3c)",icon:"B"},
+ {id:7,name:"Steel Water Bottle 1L",cat:"Lifestyle",price:349,mrp:599,desc:"Keeps water cold 24h, leak-proof flip cap.",g:"linear-gradient(135deg,#0ea5e9,#22d3ee)",icon:"W"},
+ {id:8,name:"Desk Study Lamp",cat:"Lifestyle",price:649,mrp:1099,desc:"3 light modes, USB rechargeable, foldable arm.",g:"linear-gradient(135deg,#facc15,#f97316)",icon:"L"},
+ {id:9,name:"DSA Practice Workbook",cat:"Stationery",price:399,mrp:649,desc:"300+ problems with space to write solutions.",g:"linear-gradient(135deg,#ec4899,#8b5cf6)",icon:"D"}
+];
+var CATS=["All","Stationery","Electronics","Lifestyle"];
+var activeCat="All",query="";
+var cart={};
+try{cart=JSON.parse(localStorage.getItem("shopkart-cart")||"{}");}catch(e){cart={};}
+function money(n){return "₹"+n.toLocaleString("en-IN");}
+function saveCart(){try{localStorage.setItem("shopkart-cart",JSON.stringify(cart));}catch(e){}}
+var chipsEl=document.getElementById("catChips");
+CATS.forEach(function(c){
+  var b=document.createElement("button");b.className="chip"+(c===activeCat?" on":"");b.textContent=c;
+  b.onclick=function(){activeCat=c;Array.prototype.forEach.call(chipsEl.children,function(x){x.classList.toggle("on",x.textContent===c);});renderProducts();};
+  chipsEl.appendChild(b);
+});
+document.getElementById("search").addEventListener("input",function(e){query=e.target.value.toLowerCase();renderProducts();});
+function renderProducts(){
+  var list=PRODUCTS.filter(function(p){
+    return (activeCat==="All"||p.cat===activeCat)&&p.name.toLowerCase().indexOf(query)>-1;
+  });
+  document.getElementById("grid").innerHTML=list.map(function(p){
+    return "<div class='product'><div class='thumb' style='background:"+p.g+"'>"+p.icon+"</div>"+
+      "<div class='pbody'><span class='pcat'>"+p.cat+"</span><h3>"+p.name+"</h3>"+
+      "<p class='pdesc'>"+p.desc+"</p>"+
+      "<div class='prow'><span class='price'>"+money(p.price)+"<s>"+money(p.mrp)+"</s></span>"+
+      "<button class='add' onclick='addToCart("+p.id+")'>Add to Cart</button></div></div></div>";
+  }).join("");
+  document.getElementById("noResults").hidden=list.length>0;
+}
+var toastTimer;
+function toast(msg){
+  var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2200);
+}
+window.addToCart=function(id){
+  cart[id]=(cart[id]||0)+1;saveCart();renderCart();
+  var p=PRODUCTS.filter(function(x){return x.id===id;})[0];
+  toast(p.name+" added to cart");
+};
+window.changeQty=function(id,d){
+  cart[id]=(cart[id]||0)+d;
+  if(cart[id]<=0)delete cart[id];
+  saveCart();renderCart();
+};
+function renderCart(){
+  var ids=Object.keys(cart);
+  var count=ids.reduce(function(s,id){return s+cart[id];},0);
+  document.getElementById("cartCount").textContent=count;
+  document.getElementById("cartEmpty").style.display=ids.length?"none":"block";
+  document.getElementById("totals").hidden=!ids.length;
+  var btn=document.getElementById("checkoutBtn");btn.disabled=!ids.length;
+  var sub=0,save=0;
+  document.getElementById("cartItems").innerHTML=ids.map(function(id){
+    var p=PRODUCTS.filter(function(x){return x.id==id;})[0],q=cart[id];
+    sub+=p.price*q;save+=(p.mrp-p.price)*q;
+    return "<div class='cartitem'><div class='info'><b>"+p.name+"</b><span>"+money(p.price)+" each</span></div>"+
+      "<div class='qty'><button onclick='changeQty("+id+",-1)' aria-label='Decrease'>−</button><b>"+q+"</b>"+
+      "<button onclick='changeQty("+id+",1)' aria-label='Increase'>+</button></div>"+
+      "<span class='line'>"+money(p.price*q)+"</span></div>";
+  }).join("");
+  var del=sub>=499||sub===0?0:49;
+  document.getElementById("tSub").textContent=money(sub);
+  document.getElementById("tDel").textContent=del===0?"FREE":money(del);
+  document.getElementById("tSave").textContent=money(save);
+  document.getElementById("tGrand").textContent=money(sub+del);
+  btn.textContent=ids.length?"Checkout · "+money(sub+del):"Checkout";
+}
+document.getElementById("cartJump").onclick=function(){
+  document.getElementById("cartSec").scrollIntoView({behavior:"smooth"});
+};
+document.getElementById("checkoutBtn").onclick=function(){
+  toast("Demo checkout — order placed successfully. Thank you!");
+  cart={};saveCart();renderCart();
+};
+renderProducts();renderCart();
+</script>
+</body>
+</html>
